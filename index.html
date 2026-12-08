@@ -157,7 +157,7 @@ h2{font-size:22px;margin:22px 0 10px;font-weight:700}
    tp(kat, Aufgabe, Satz – richtige Wörter mit * markieren, Erklärung)
    Kategorien: nomen, pronomen, verb, zeit, wort
    ============================================================ */
-const WA = ['Nomen','Verb','Adjektiv','Artikel','Pronomen'];
+const WA = ['Nomen','Verb','Adjektiv','Artikel','Pronomen','Präposition'];
 const mc=(c,q,o,e)=>({c,t:'mc',q,o,e});
 const ty=(c,q,a,e)=>({c,t:'ty',q,a,e});
 const wa=(c,s,a,e)=>({c,t:'wa',q:'Welche Wortart ist das markierte Wort?',s,a,e});
@@ -177,6 +177,78 @@ mc('nomen','Wie schreibt man Nomen?',['immer groß','immer klein','nur am Satzan
 ty('nomen','Wie heißt der Singular von „die Atlanten“? (mit Artikel)',['der Atlas','Atlas'],'der Atlas – die Atlanten.'),
 ty('nomen','Wie heißt der Singular von „die Zentren“? (mit Artikel)',['das Zentrum','Zentrum'],'das Zentrum – die Zentren.'),
 ty('nomen','Schreibe den Plural von „das Jahr“. (mit Artikel)',['die Jahre','Jahre'],'das Jahr – die Jahre.'),
+mc('nomen','Wie viele Kasus (Fälle) gibt es im Deutschen?',['4','3','5','6'],'Es gibt vier Fälle: Nominativ, Genitiv, Dativ und Akkusativ.'),
+mc('nomen','Mit welcher Frage erfragt man den Nominativ?',['Wer oder was?','Wessen?','Wem?','Wen oder was?'],'Nominativ = 1. Fall: Wer oder was?'),
+mc('nomen','Mit welcher Frage erfragt man den Genitiv?',['Wessen?','Wer oder was?','Wem?','Wen oder was?'],'Genitiv = 2. Fall: Wessen?'),
+mc('nomen','Mit welcher Frage erfragt man den Dativ?',['Wem?','Wessen?','Wer oder was?','Wen oder was?'],'Dativ = 3. Fall: Wem?'),
+mc('nomen','Mit welcher Frage erfragt man den Akkusativ?',['Wen oder was?','Wem?','Wessen?','Wer oder was?'],'Akkusativ = 4. Fall: Wen oder was?'),
+mc('nomen','In welchem Kasus steht „der Hund“: „Der Hund bellt laut.“?',['Nominativ','Genitiv','Dativ','Akkusativ'],'Wer oder was bellt? – der Hund. Das ist der Nominativ.'),
+mc('nomen','In welchem Kasus steht „dem Lehrer“: „Ich helfe dem Lehrer.“?',['Dativ','Nominativ','Genitiv','Akkusativ'],'Wem helfe ich? – dem Lehrer. Das ist der Dativ.'),
+mc('nomen','In welchem Kasus steht „den Ball“: „Mia wirft den Ball.“?',['Akkusativ','Nominativ','Genitiv','Dativ'],'Wen oder was wirft Mia? – den Ball. Das ist der Akkusativ.'),
+mc('nomen','In welchem Kasus steht „der Katze“: „Das ist das Spielzeug der Katze.“?',['Genitiv','Dativ','Nominativ','Akkusativ'],'Wessen Spielzeug? – der Katze. Das ist der Genitiv. („der Katze“ kann auch Dativ sein – hier fragt man „Wessen?“.)'),
+mc('nomen','Welcher Kasus passt zur Frage „Wessen Fahrrad?“ in „Das Fahrrad meines Bruders“?',['Genitiv','Dativ','Akkusativ','Nominativ'],'Auf „Wessen?“ antwortet der Genitiv: meines Bruders.'),
+ty('nomen','Welcher Kasus ist der 3. Fall? (ein Wort)',['Dativ'],'1. Nominativ, 2. Genitiv, 3. Dativ, 4. Akkusativ.'),
+ty('nomen','Welcher Kasus ist der 4. Fall? (ein Wort)',['Akkusativ'],'1. Nominativ, 2. Genitiv, 3. Dativ, 4. Akkusativ.'),
+/* ---------- PRÄPOSITIONEN ---------- */
+mc('praep','Was sind Präpositionen?',['Verhältniswörter','Zeitwörter','Eigenschaftswörter','Fürwörter'],'Präpositionen (Verhältniswörter) geben ein Verhältnis an, z. B. unter, mit, wegen.'),
+mc('praep','Wo stehen Präpositionen?',['vor einem Nomen oder Pronomen','nur vor Verben','nur am Satzende','nur vor Adjektiven'],'Präpositionen stehen vor einem Nomen oder Pronomen: unter dem Tisch, mit ihm.'),
+mc('praep','Wie viele Arten von Präpositionen unterscheidet man?',['vier','zwei','drei','fünf'],'lokal, temporal, modal und kausal.'),
+mc('praep','Welche Frage gehört zur lokalen Präposition?',['Wo?','Wann?','Wie?','Warum?'],'lokal = Ort / Raum → Wo?'),
+mc('praep','Welche Frage gehört zur temporalen Präposition?',['Wann?','Wo?','Wie?','Warum?'],'temporal = Zeit → Wann?'),
+mc('praep','Welche Frage gehört zur modalen Präposition?',['Wie?','Wo?','Wann?','Warum?'],'modal = Art und Weise → Wie?'),
+mc('praep','Welche Frage gehört zur kausalen Präposition?',['Warum?','Wo?','Wann?','Wie?'],'kausal = Grund → Warum?'),
+mc('praep','Was drückt eine lokale Präposition aus?',['Ort / Raum','Zeit','Art und Weise','Grund'],'lokal: auf, unter, über, neben, vor, hinter, zwischen, in, an, aus, bei.'),
+mc('praep','Was drückt eine temporale Präposition aus?',['Zeit','Ort / Raum','Art und Weise','Grund'],'temporal: vor, nach, gegen, um, bis, während, seit.'),
+mc('praep','Was drückt eine modale Präposition aus?',['Art und Weise','Ort / Raum','Zeit','Grund'],'modal: ohne, mit, statt, für, außer, aus.'),
+mc('praep','Was drückt eine kausale Präposition aus?',['einen Grund','einen Ort','eine Zeit','Art und Weise'],'kausal: dank, wegen, mangels, zwecks, aufgrund, infolge, aus.'),
+mc('praep','Welche Art von Präposition ist „unter“ im Satz: „Der Hund liegt unter dem Tisch.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt der Hund? – unter dem Tisch. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „bis“ im Satz: „Ich bleibe bis zehn Uhr auf.“?',['temporal','lokal', 'modal', 'kausal'],'Wann bleibe ich auf? – bis zehn Uhr. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „ohne“ im Satz: „Er antwortet ohne zu denken.“?',['modal','lokal', 'temporal', 'kausal'],'Wie antwortet er? – ohne zu denken. Das ist Art und Weise: modal.'),
+mc('praep','Welche Art von Präposition ist „wegen“ im Satz: „Ich kam wegen Übelkeit nicht.“?',['kausal','lokal', 'temporal', 'modal'],'Warum kam ich nicht? – wegen Übelkeit. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „zwischen“ im Satz: „Das Buch liegt zwischen den Heften.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt das Buch? – zwischen den Heften. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „Nach“ im Satz: „Nach der Schule gehen wir ins Schwimmbad.“?',['temporal','lokal', 'modal', 'kausal'],'Wann gehen wir? – nach der Schule. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „mit“ im Satz: „Sie fährt mit dem Fahrrad zur Schule.“?',['modal','lokal', 'temporal', 'kausal'],'Wie fährt sie? – mit dem Fahrrad. Das ist Art und Weise: modal.'),
+mc('praep','Welche Art von Präposition ist „Dank“ im Satz: „Dank deiner Hilfe habe ich es geschafft.“?',['kausal','lokal', 'temporal', 'modal'],'Warum habe ich es geschafft? – dank deiner Hilfe. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „Während“ im Satz: „Während der Pause spielen wir Fußball.“?',['temporal','lokal', 'modal', 'kausal'],'Wann spielen wir? – während der Pause. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „hinter“ im Satz: „Der Ball liegt hinter dem Tor.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt der Ball? – hinter dem Tor. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „wegen“ im Satz: „Das Spiel fiel wegen des Regens aus.“?',['kausal','lokal', 'temporal', 'modal'],'Warum fiel das Spiel aus? – wegen des Regens. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „Seit“ im Satz: „Seit gestern regnet es.“?',['temporal','lokal', 'modal', 'kausal'],'Wann regnet es? – seit gestern. Das ist eine Zeit: temporal.'),
+mc('praep','Wie ist „in“ in „in einer Woche“ gemeint?',['temporal (Zeit)','lokal (Ort)','modal (Art und Weise)','kausal (Grund)'],'Wann? – in einer Woche. Zeit: temporal.'),
+mc('praep','Wie ist „in“ in „in Mitteleuropa“ gemeint?',['lokal (Ort)','temporal (Zeit)','modal (Art und Weise)','kausal (Grund)'],'Wo? – in Mitteleuropa. Ort: lokal.'),
+mc('praep','Wie ist „aus“ in „aus Versehen“ gemeint?',['modal (Art und Weise)','lokal (Ort)','temporal (Zeit)','kausal (Grund)'],'Wie? – aus Versehen. Art und Weise: modal.'),
+mc('praep','Wie ist „aus“ in „aus Angst“ gemeint?',['kausal (Grund)','lokal (Ort)','temporal (Zeit)','modal (Art und Weise)'],'Warum? – aus Angst. Grund: kausal. Dieselbe Präposition kann verschiedene Bedeutungen haben – frage immer: Wo? Wann? Wie? Warum?'),
+tp('praep','Tippe alle Präpositionen an.','Der Hund liegt unter* dem Tisch.','Präposition: unter.'),
+tp('praep','Tippe alle Präpositionen an.','Wir fahren mit* dem Bus zu* Oma.','Präpositionen: mit, zu.'),
+tp('praep','Tippe alle Präpositionen an.','Nach* der Schule gehe ich in* den Park.','Präpositionen: nach, in.'),
+tp('praep','Tippe alle Präpositionen an.','Vor* dem Haus steht ein Baum, hinter* dem Haus liegt der Garten.','Präpositionen: vor, hinter.'),
+ty('praep','Präposition und Artikel verschmelzen: „in dem“ wird zu …',['im'],'in dem → im'),
+ty('praep','Präposition und Artikel verschmelzen: „zu dem“ wird zu …',['zum'],'zu dem → zum'),
+ty('praep','Präposition und Artikel verschmelzen: „zu der“ wird zu …',['zur'],'zu der → zur'),
+ty('praep','Präposition und Artikel verschmelzen: „an dem“ wird zu …',['am'],'an dem → am'),
+ty('praep','Präposition und Artikel verschmelzen: „bei dem“ wird zu …',['beim'],'bei dem → beim'),
+mc('praep','Was wird aus „von dem“?',['vom','von','vem','vonn'],'von dem → vom'),
+/* ---------- PRÄPOSITIONEN: KASUS ---------- */
+mc('praep','Welchen Kasus verlangt die Präposition „mit“?',['Dativ','Akkusativ','Genitiv'],'mit dem Bus – wem? Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „nach“?',['Dativ','Akkusativ','Genitiv'],'nach dem Unterricht – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „zu“?',['Dativ','Akkusativ','Genitiv'],'zu dem Freund → zum Freund – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „bei“?',['Dativ','Akkusativ','Genitiv'],'bei dem Arzt → beim Arzt – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „für“?',['Akkusativ','Dativ','Genitiv'],'für den Freund – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „durch“?',['Akkusativ','Dativ','Genitiv'],'durch den Park – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „ohne“?',['Akkusativ','Dativ','Genitiv'],'ohne den Hund – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „gegen“?',['Akkusativ','Dativ','Genitiv'],'gegen den Baum – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „wegen“?',['Genitiv','Akkusativ','Dativ'],'wegen des Regens – Genitiv.'),
+mc('praep','Welchen Kasus verlangt die Präposition „während“?',['Genitiv','Akkusativ','Dativ'],'während des Unterrichts – Genitiv.'),
+mc('praep','Welche dieser Präpositionen verlangt immer den Akkusativ?',['durch','mit','bei','von'],'Immer Akkusativ: durch, für, gegen, ohne, um.'),
+mc('praep','Welche dieser Präpositionen verlangt immer den Dativ?',['aus','für','ohne','gegen'],'Immer Dativ: aus, bei, mit, nach, seit, von, zu.'),
+mc('praep','Welche dieser Präpositionen verlangt den Genitiv?',['wegen','mit','für','nach'],'Genitiv: wegen, während, trotz, statt.'),
+mc('praep','Auf, in, an, vor, hinter, neben, über, unter, zwischen: Welchen Kasus verlangen sie auf die Frage „Wo?“?',['Dativ','Akkusativ','Genitiv'],'Wechselpräpositionen: Wo? → Dativ (Der Hund liegt unter dem Tisch).'),
+mc('praep','Auf, in, an, vor, hinter, neben, über, unter, zwischen: Welchen Kasus verlangen sie auf die Frage „Wohin?“?',['Akkusativ','Dativ','Genitiv'],'Wechselpräpositionen: Wohin? → Akkusativ (Der Hund läuft unter den Tisch).'),
+mc('praep','In welchem Kasus steht „dem Tisch“: „Der Hund liegt unter dem Tisch.“?',['Dativ','Akkusativ','Genitiv','Nominativ'],'Wo liegt der Hund? → Dativ.'),
+mc('praep','In welchem Kasus steht „den Tisch“: „Der Hund läuft unter den Tisch.“?',['Akkusativ','Dativ','Genitiv','Nominativ'],'Wohin läuft der Hund? → Akkusativ.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Wir fahren mit ___ Zug. (der Zug)',['dem'],'mit + Dativ: mit dem Zug.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Ich gehe durch ___ Park. (der Park)',['den'],'durch + Akkusativ: durch den Park.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Das Geschenk ist für ___ Mutter. (die Mutter)',['die'],'für + Akkusativ: für die Mutter.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Wegen ___ Regens fällt das Fest aus. (der Regen)',['des'],'wegen + Genitiv: wegen des Regens.'),
 /* ---------- PRONOMEN ---------- */
 mc('pronomen','Wofür benutzt man Personalpronomen (ich, du, er, sie, es …)?',['Sie ersetzen Nomen oder Namen.','Sie beschreiben, wie etwas ist.','Sie sagen, was jemand tut.'],'Beispiel: Mia lacht. Sie freut sich. („Sie“ ersetzt „Mia“.)'),
 mc('pronomen','Welches Pronomen ersetzt „Jonas und ich“?',['wir','ihr','sie','ich'],'„Jonas und ich“ sind zusammen: wir (1. Person Plural).'),
@@ -243,6 +315,12 @@ tp('wort','Tippe alle Nomen an.','Der Hund* jagt die Katze* durch den Garten*.',
 tp('wort','Tippe alle Artikel an.','Der* Junge schenkt der* Lehrerin eine* Blume.','Artikel: der, der, eine.'),
 tp('wort','Tippe alle Adjektive an.','Der kleine* Vogel singt ein schönes* Lied.','Adjektive: kleine, schönes.'),
 tp('wort','Tippe alle Verben an.','Futura erfindet* eine Maschine und baut* sie am Wochenende.','Verben: erfindet, baut.'),
+wa('wort','Der Hund liegt [[unter]] dem Tisch.','Präposition','„unter“ steht vor einem Nomen und gibt ein Verhältnis an (Ort).'),
+wa('wort','Wir fahren [[mit]] dem Bus.','Präposition','„mit“ steht vor „dem Bus“ – eine Präposition (Verhältniswort).'),
+wa('wort','Sie wartet [[vor]] dem Kino.','Präposition','„vor“ ist eine Präposition (lokal: Wo?).'),
+wa('wort','Ich bleibe [[bis]] zehn Uhr auf.','Präposition','„bis“ ist eine Präposition (temporal: Wann?).'),
+wa('wort','Das Spiel fiel [[wegen]] des Regens aus.','Präposition','„wegen“ ist eine Präposition (kausal: Warum?).'),
+tp('wort','Tippe alle Präpositionen an.','Der Vogel sitzt auf* dem Dach und singt für* uns.','Präpositionen: auf, für.'),
 /* ---------- ERGÄNZUNGEN (damit jedes Thema mindestens 20 Fragen hat) ---------- */
 mc('nomen','Welcher Artikel passt zu „Erfinderin“?',['die','der','das'],'Die Endung -in zeigt eine weibliche Person: die Erfinderin.'),
 mc('nomen','Wie heißt der Plural von „das Genie“?',['die Genies','die Genien','die Genie','die Genier'],'Plural: die Genies.'),
@@ -280,13 +358,14 @@ wa('wort','Wir sehen einen [[hohen]] Turm.','Adjektiv','„hoch“ sagt, wie der
 
 const TOPICS=[
  {id:'all',   name:'Alles gemischt',     d:'Fragen aus allen Themen', wide:true},
- {id:'nomen', name:'Nomen',              d:'Genus, Numerus, Artikel'},
+ {id:'nomen', name:'Nomen',              d:'Genus, Numerus, Kasus, Artikel'},
  {id:'pronomen',name:'Pronomen',         d:'ich, du, er … in allen Fällen'},
  {id:'verb',  name:'Verben',             d:'Infinitiv, Personalformen, Imperativ'},
  {id:'zeit',  name:'Zeitformen',         d:'Präsens bis Plusquamperfekt'},
- {id:'wort',  name:'Wortarten erkennen', d:'Nomen, Verb, Adjektiv, Artikel, Pronomen', wide:true}
+ {id:'praep', name:'Präpositionen',      d:'Arten und Kasus'},
+ {id:'wort',  name:'Wortarten erkennen', d:'Nomen, Verb, Adjektiv, Artikel, Pronomen, Präposition'}
 ];
-const TAGNAME={nomen:'Nomen',pronomen:'Pronomen',verb:'Verben',zeit:'Zeitformen',wort:'Wortarten erkennen'};
+const TAGNAME={nomen:'Nomen',pronomen:'Pronomen',verb:'Verben',zeit:'Zeitformen',praep:'Präpositionen',wort:'Wortarten erkennen'};
 
 /* ---------------- Hilfsfunktionen ---------------- */
 const $=id=>document.getElementById(id);
@@ -389,7 +468,7 @@ function renderWA(q,b){
 }
 /* Wörter antippen */
 function renderTP(q,b){
-  const toks=q.s.split(' ').map(t=>({txt:t.replace(/\*$/,''),ok:t.endsWith('*'),on:false}));
+  const toks=q.s.split(' ').map(t=>({txt:t.replace(/\*/g,''),ok:t.includes('*'),on:false}));
   const box=el('div','words');
   toks.forEach(t=>{
     const w=el('button','w',t.txt);w.type='button';w.setAttribute('aria-pressed','false');
