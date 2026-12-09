@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortarten-Quiz · Deutsch Klasse 5</title>
+<style>
+:root{
+  --bg:#f1f6f9; --ink:#1b1919; --line:#0b4a66; --accent:#5ba8c8; --brand:#006894; --brand-d:#004f70;
+  --grey-d:#4a6f80; --green:#00a04a; --green-bg:#dff5e6; --red:#c62828; --red-bg:#fde4e4;
+  --blue:#dcedf5; --blue-d:#006894;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Avenir Next","Avenir","Gill Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:22px;line-height:1.35;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  touch-action:manipulation}
+.wrap{max-width:900px;margin:0 auto}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.titlebox{background:#fff;color:var(--brand);border:3px solid var(--line);text-align:center;text-transform:uppercase;letter-spacing:.09em;
+  padding:16px 14px;font-size:clamp(22px,4.2vw,34px);margin:6px 0 18px}
+.titlebox small{display:block;text-transform:none;letter-spacing:.02em;font-size:18px;color:var(--grey-d);margin-top:4px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:3px solid var(--line);border-radius:8px;padding:10px 20px;margin:6px 0 16px}
+.head img{height:68px;width:auto;display:block}
+.head .ht{text-align:right;text-transform:uppercase;letter-spacing:.09em;font-size:clamp(18px,3.6vw,30px);color:var(--brand);font-weight:600;line-height:1.15}
+.head .ht small{display:block;text-transform:none;letter-spacing:.02em;font-size:17px;color:var(--grey-d);font-weight:400;margin-top:3px}
+.head.compact{padding:6px 16px;margin-bottom:10px}
+.head.compact img{height:54px}
+.head.compact .ht{font-size:clamp(15px,2.8vw,22px)}
+.head.compact .ht small{display:none}
+.banner{background:var(--grey);color:#fff;font-style:italic;text-align:center;border-radius:18px;padding:10px 16px;
+  font-size:22px;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.screen{display:none}.screen.on{display:block}
+label.nm{display:block;margin:8px 0 6px;font-size:20px}
+input[type=text]{width:100%;font:inherit;font-size:24px;padding:14px 16px;border:3px solid var(--line);border-radius:12px;background:#fff}
+input[type=text]:focus{outline:4px solid var(--blue-d);outline-offset:1px}
+h2{font-size:22px;margin:22px 0 10px;font-weight:700}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.topic{background:#fff;border:3px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;min-height:92px}
+.topic b{display:block;font-size:24px}
+.topic span{font-size:17px;color:var(--grey-d)}
+.topic[aria-pressed=true]{background:var(--accent);border-color:var(--line)}
+.topic[aria-pressed=true] span{color:var(--ink)}
+.topic.wide{grid-column:1/-1}
+.seg{display:flex;gap:12px}
+.seg button{flex:1;background:#fff;border:3px solid var(--line);border-radius:14px;padding:14px 8px;font-size:24px;cursor:pointer;min-height:64px}
+.seg button[aria-pressed=true]{background:var(--accent)}
+.go{display:block;width:100%;margin-top:26px;background:var(--brand);color:#fff;border:3px solid var(--line);border-radius:16px;
+  font-size:28px;font-weight:700;padding:18px;cursor:pointer;min-height:76px}
+.go:active{transform:translateY(2px)}
+.go.sec{background:#fff;color:var(--ink)}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:8px;font-size:19px}
+.bar{flex:1;height:16px;border:2px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s}
+.pts{white-space:nowrap}
+.card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:20px 22px;margin:12px 0}
+.tag{display:inline-block;background:var(--accent);border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-size:16px;margin-bottom:10px}
+.q{font-size:clamp(22px,3.6vw,28px);margin:0 0 8px}
+.sent{font-size:clamp(24px,4vw,32px);line-height:1.6;margin:10px 0 0}
+.sent mark{background:var(--accent);padding:2px 10px;border-radius:8px;border:2px solid var(--line);font-weight:700}
+.opts{display:grid;gap:12px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{background:#fff;border:3px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;cursor:pointer;min-height:68px;
+  display:flex;align-items:center;gap:14px;font-size:clamp(20px,3.3vw,25px)}
+.opt .l{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--bg)}
+.opt:active{background:var(--blue)}
+.opt.ok{background:var(--green-bg);border-color:var(--green)}
+.opt.bad{background:var(--red-bg);border-color:var(--red)}
+.opt.ok .l{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.bad .l{background:var(--red);color:#fff;border-color:var(--red)}
+.opt[disabled]{cursor:default}
+.words{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.w{background:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-size:clamp(22px,3.6vw,28px);cursor:pointer;min-height:58px}
+.w[aria-pressed=true]{background:var(--blue-d);color:#fff;border-color:var(--line)}
+.w.ok{background:var(--green-bg);border-color:var(--green);color:var(--ink)}
+.w.bad{background:var(--red-bg);border-color:var(--red);color:var(--ink);text-decoration:line-through}
+.w.miss{background:#e4f2f8;border:3px dashed var(--brand);color:var(--ink)}
+.typed{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.typed input{flex:1;min-width:220px}
+.check{background:var(--accent);border:3px solid var(--line);border-radius:14px;padding:14px 26px;font-size:24px;font-weight:700;cursor:pointer;min-height:64px}
+.check[disabled]{opacity:.45}
+.fb{display:none;border:3px solid var(--line);border-radius:16px;padding:16px 20px;margin:12px 0}
+.fb.on{display:block}
+.fb.ok{background:var(--green-bg);border-color:var(--green)}
+.fb.bad{background:var(--red-bg);border-color:var(--red)}
+.fb h3{margin:0 0 4px;font-size:26px}
+.fb p{margin:4px 0 0;font-size:21px}
+.fb .corr{font-weight:700}
+.next{display:none}
+.next.on{display:block}
+.score{font-size:clamp(48px,12vw,84px);text-align:center;margin:6px 0 0;font-weight:700}
+.stars{text-align:center;font-size:56px;letter-spacing:.1em;color:var(--accent)}
+.msg{text-align:center;font-size:26px;margin:6px 0 16px}
+.proof{background:#fff;border:3px dashed var(--grey-d);border-radius:14px;padding:12px 18px;text-align:center;font-size:21px}
+.rev{margin-top:12px}
+.rev .item{background:#fff;border:3px solid var(--line);border-left:10px solid var(--red);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:20px}
+.rev .item b{display:block;margin-bottom:2px}
+.rev .item .you{color:var(--red)}
+.rev .item .right{color:var(--green);font-weight:700}
+.row{display:flex;gap:12px;margin-top:16px}
+.row .go{margin-top:0}
+.serie{background:#fff;border:3px solid var(--line);border-left:10px solid var(--accent);border-radius:14px;padding:12px 18px;margin:0 0 14px;font-size:22px;text-align:center}
+.serie b{font-size:30px}
+.serie.run{background:#fff8e1}
+.hof{margin:16px 0}
+.hof h2{margin:0 0 8px}
+.hrow{display:grid;grid-template-columns:54px 1fr auto auto;gap:10px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:12px;padding:8px 14px;margin:6px 0;font-size:22px}
+.hrow.me{background:var(--accent);border-width:4px}
+.hrow .rk{font-size:26px;text-align:center}
+.hrow .hn small{display:block;font-size:16px;color:var(--grey-d)}
+.hrow.me .hn small{color:var(--ink)}
+.hrow .hs{font-weight:700;white-space:nowrap}
+.hrow .hr{font-size:17px;color:var(--grey-d);white-space:nowrap}
+.hrow.me .hr{color:var(--ink)}
+.hof .dots{text-align:center;color:var(--grey-d);margin:0}
+.info{font-size:18px;color:var(--grey-d);margin:4px 0 14px}
+.lnk{background:none;border:0;color:var(--grey-d);text-decoration:underline;font:inherit;font-size:17px;padding:10px;cursor:pointer;display:block;margin:10px auto 0}
+@media (max-width:640px){.hrow{grid-template-columns:44px 1fr auto;font-size:20px}.hrow .hr{display:none}}
+@media (max-width:640px){.topics,.opts.two{grid-template-columns:1fr}body{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head" id="head"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUUAAACFCAYAAADM6+pdAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyhpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ1IDc5LjE2MzQ5OSwgMjAxOC8wOC8xMy0xNjo0MDoyMiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTkgKE1hY2ludG9zaCkiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RkJEODU5RjkwMkNFMTFFQTk2RkJBNUEzOTM1QjM2M0UiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RkJEODU5RkEwMkNFMTFFQTk2RkJBNUEzOTM1QjM2M0UiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpGQkQ4NTlGNzAyQ0UxMUVBOTZGQkE1QTM5MzVCMzYzRSIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpGQkQ4NTlGODAyQ0UxMUVBOTZGQkE1QTM5MzVCMzYzRSIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PhDDSXUAACjSSURBVHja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" alt="Freihof-Gymnasium Göppingen"><div class="ht">Wortarten-Quiz<small>Deutsch Klasse 5 · Teste dein Wissen</small></div></header>
+
+<!-- START -->
+<section id="s-start" class="screen on" aria-label="Start">
+  <label class="nm" for="name">Dein Vorname (für Auswertung und Hall of Fame)</label>
+  <input type="text" id="name" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="24" placeholder="z. B. Mia">
+  <h2>Wähle ein Thema <span style="font-weight:400;font-size:18px;color:var(--grey-d)">· jede Runde hat 20 Fragen</span></h2>
+  <div class="topics" id="topics"></div>
+  <p class="info">🏆 Hall of Fame: Spiele mehrere Runden hintereinander. Deine Serie zählt alle richtigen Antworten und endet nach der ersten Runde mit einem Fehler.</p>
+  <button class="go" id="start">Los geht's!</button>
+  <button class="go sec" id="showhof" style="margin-top:12px">🏆 Hall of Fame ansehen</button>
+</section>
+
+<!-- HALL OF FAME -->
+<section id="s-hof" class="screen" aria-label="Hall of Fame">
+  <div class="titlebox" style="padding:10px;font-size:clamp(20px,3.6vw,28px)">Hall of Fame</div>
+  <div class="hof" id="hof2"></div>
+  <button class="go" id="hofback">Zurück</button>
+  <button class="lnk" id="hofreset" type="button">Rangliste zurücksetzen (Lehrkraft)</button>
+</section>
+
+<!-- QUIZ -->
+<section id="s-quiz" class="screen" aria-label="Quiz">
+  <div class="top"><span id="prog">Frage 1 von 10</span><div class="bar" aria-hidden="true"><i id="barfill"></i></div><span class="pts" id="pts">0 Punkte</span></div>
+  <div class="card">
+    <span class="tag" id="tag">Nomen</span>
+    <p class="q" id="q"></p>
+    <div id="body"></div>
+  </div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <button class="go next" id="next">Weiter</button>
+</section>
+
+<!-- ERGEBNIS -->
+<section id="s-res" class="screen" aria-label="Ergebnis">
+  <div class="titlebox" style="padding:10px;font-size:clamp(20px,3.6vw,28px)">Ergebnis</div>
+  <div class="score" id="score"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="msg" id="msg"></div>
+  <div class="serie" id="serie"></div>
+  <div class="row">
+    <button class="go" id="again">Nächste Runde</button>
+    <button class="go sec" id="endser">Serie beenden &amp; eintragen</button>
+    <button class="go sec" id="menu">Neues Thema</button>
+  </div>
+  <div class="hof" id="hof"></div>
+  <div class="proof" id="proof"></div>
+  <div class="rev" id="rev"></div>
+</section>
+
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   FRAGENPOOL  (leicht zu ergänzen – nach demselben Muster)
+   mc(kat, Frage, [richtige Antwort, falsch, falsch, …], Erklärung)
+       → die erste Antwort ist richtig, die Reihenfolge wird gemischt
+   ty(kat, Frage, [zulässige Antworten], Erklärung)
+   wa(kat, Satz mit [[markiertem Wort]], richtige Wortart, Erklärung)
+   tp(kat, Aufgabe, Satz – richtige Wörter mit * markieren, Erklärung)
+   Kategorien: nomen, pronomen, verb, zeit, wort
+   ============================================================ */
+const WA = ['Nomen','Verb','Adjektiv','Artikel','Pronomen','Präposition'];
+const mc=(c,q,o,e)=>({c,t:'mc',q,o,e});
+const ty=(c,q,a,e)=>({c,t:'ty',q,a,e});
+const wa=(c,s,a,e)=>({c,t:'wa',q:'Welche Wortart ist das markierte Wort?',s,a,e});
+const tp=(c,q,s,e)=>({c,t:'tp',q,s,e});
+
+const BANK = [
+/* ---------- NOMEN ---------- */
+mc('nomen','Welchen Artikel hat das Nomen „Sonne“?',['die','der','das'],'Es heißt „die Sonne“. Das Genus ist feminin.'),
+mc('nomen','Welches Genus hat das Nomen „der Hund“?',['maskulin','feminin','neutral'],'Der Artikel „der“ zeigt: maskulin (männlich).'),
+mc('nomen','Welches Genus hat „das Mädchen“?',['neutral','feminin','maskulin'],'Das grammatische Geschlecht passt nicht immer zum natürlichen: das Mädchen, das Kind.'),
+mc('nomen','Wie heißt der Plural von „das Foto“?',['die Fotos','die Foten','die Fotoen','die Fötos'],'Plural: die Fotos.'),
+mc('nomen','Wie heißt der Plural von „die Nacht“?',['die Nächte','die Nachte','die Nachten','die Nachts'],'Der Vokal wird zum Umlaut: Nacht → Nächte.'),
+mc('nomen','Welches Wort ist ein Nomen?',['die Erfindung','erfinden','erfunden','erfinderisch'],'Nomen haben einen Artikel (die Erfindung) und werden großgeschrieben.'),
+mc('nomen','Im Satz „Die Zahnräder drehen sich.“ steht „Zahnräder“ im …',['Plural','Singular'],'„die Zahnräder“ sind mehrere. Der Singular ist „das Zahnrad“.'),
+mc('nomen','Was ist mit „die See“ gemeint: „Die See war sehr stürmisch.“?',['das Meer','ein kleiner Teich','ein Fluss','ein Berg'],'Das Genus ändert hier die Bedeutung: der See (Binnengewässer) – die See (Meer).'),
+mc('nomen','Wie schreibt man Nomen?',['immer groß','immer klein','nur am Satzanfang groß'],'Nomen (und Namen) schreibt man immer groß.'),
+ty('nomen','Wie heißt der Singular von „die Atlanten“? (mit Artikel)',['der Atlas','Atlas'],'der Atlas – die Atlanten.'),
+ty('nomen','Wie heißt der Singular von „die Zentren“? (mit Artikel)',['das Zentrum','Zentrum'],'das Zentrum – die Zentren.'),
+ty('nomen','Schreibe den Plural von „das Jahr“. (mit Artikel)',['die Jahre','Jahre'],'das Jahr – die Jahre.'),
+mc('nomen','Wie viele Kasus (Fälle) gibt es im Deutschen?',['4','3','5','6'],'Es gibt vier Fälle: Nominativ, Genitiv, Dativ und Akkusativ.'),
+mc('nomen','Mit welcher Frage erfragt man den Nominativ?',['Wer oder was?','Wessen?','Wem?','Wen oder was?'],'Nominativ = 1. Fall: Wer oder was?'),
+mc('nomen','Mit welcher Frage erfragt man den Genitiv?',['Wessen?','Wer oder was?','Wem?','Wen oder was?'],'Genitiv = 2. Fall: Wessen?'),
+mc('nomen','Mit welcher Frage erfragt man den Dativ?',['Wem?','Wessen?','Wer oder was?','Wen oder was?'],'Dativ = 3. Fall: Wem?'),
+mc('nomen','Mit welcher Frage erfragt man den Akkusativ?',['Wen oder was?','Wem?','Wessen?','Wer oder was?'],'Akkusativ = 4. Fall: Wen oder was?'),
+mc('nomen','In welchem Kasus steht „der Hund“: „Der Hund bellt laut.“?',['Nominativ','Genitiv','Dativ','Akkusativ'],'Wer oder was bellt? – der Hund. Das ist der Nominativ.'),
+mc('nomen','In welchem Kasus steht „dem Lehrer“: „Ich helfe dem Lehrer.“?',['Dativ','Nominativ','Genitiv','Akkusativ'],'Wem helfe ich? – dem Lehrer. Das ist der Dativ.'),
+mc('nomen','In welchem Kasus steht „den Ball“: „Mia wirft den Ball.“?',['Akkusativ','Nominativ','Genitiv','Dativ'],'Wen oder was wirft Mia? – den Ball. Das ist der Akkusativ.'),
+mc('nomen','In welchem Kasus steht „der Katze“: „Das ist das Spielzeug der Katze.“?',['Genitiv','Dativ','Nominativ','Akkusativ'],'Wessen Spielzeug? – der Katze. Das ist der Genitiv. („der Katze“ kann auch Dativ sein – hier fragt man „Wessen?“.)'),
+mc('nomen','Welcher Kasus passt zur Frage „Wessen Fahrrad?“ in „Das Fahrrad meines Bruders“?',['Genitiv','Dativ','Akkusativ','Nominativ'],'Auf „Wessen?“ antwortet der Genitiv: meines Bruders.'),
+ty('nomen','Welcher Kasus ist der 3. Fall? (ein Wort)',['Dativ'],'1. Nominativ, 2. Genitiv, 3. Dativ, 4. Akkusativ.'),
+ty('nomen','Welcher Kasus ist der 4. Fall? (ein Wort)',['Akkusativ'],'1. Nominativ, 2. Genitiv, 3. Dativ, 4. Akkusativ.'),
+/* ---------- PRÄPOSITIONEN ---------- */
+mc('praep','Was sind Präpositionen?',['Verhältniswörter','Zeitwörter','Eigenschaftswörter','Fürwörter'],'Präpositionen (Verhältniswörter) geben ein Verhältnis an, z. B. unter, mit, wegen.'),
+mc('praep','Wo stehen Präpositionen?',['vor einem Nomen oder Pronomen','nur vor Verben','nur am Satzende','nur vor Adjektiven'],'Präpositionen stehen vor einem Nomen oder Pronomen: unter dem Tisch, mit ihm.'),
+mc('praep','Wie viele Arten von Präpositionen unterscheidet man?',['vier','zwei','drei','fünf'],'lokal, temporal, modal und kausal.'),
+mc('praep','Welche Frage gehört zur lokalen Präposition?',['Wo?','Wann?','Wie?','Warum?'],'lokal = Ort / Raum → Wo?'),
+mc('praep','Welche Frage gehört zur temporalen Präposition?',['Wann?','Wo?','Wie?','Warum?'],'temporal = Zeit → Wann?'),
+mc('praep','Welche Frage gehört zur modalen Präposition?',['Wie?','Wo?','Wann?','Warum?'],'modal = Art und Weise → Wie?'),
+mc('praep','Welche Frage gehört zur kausalen Präposition?',['Warum?','Wo?','Wann?','Wie?'],'kausal = Grund → Warum?'),
+mc('praep','Was drückt eine lokale Präposition aus?',['Ort / Raum','Zeit','Art und Weise','Grund'],'lokal: auf, unter, über, neben, vor, hinter, zwischen, in, an, aus, bei.'),
+mc('praep','Was drückt eine temporale Präposition aus?',['Zeit','Ort / Raum','Art und Weise','Grund'],'temporal: vor, nach, gegen, um, bis, während, seit.'),
+mc('praep','Was drückt eine modale Präposition aus?',['Art und Weise','Ort / Raum','Zeit','Grund'],'modal: ohne, mit, statt, für, außer, aus.'),
+mc('praep','Was drückt eine kausale Präposition aus?',['einen Grund','einen Ort','eine Zeit','Art und Weise'],'kausal: dank, wegen, mangels, zwecks, aufgrund, infolge, aus.'),
+mc('praep','Welche Art von Präposition ist „unter“ im Satz: „Der Hund liegt unter dem Tisch.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt der Hund? – unter dem Tisch. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „bis“ im Satz: „Ich bleibe bis zehn Uhr auf.“?',['temporal','lokal', 'modal', 'kausal'],'Wann bleibe ich auf? – bis zehn Uhr. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „ohne“ im Satz: „Er antwortet ohne zu denken.“?',['modal','lokal', 'temporal', 'kausal'],'Wie antwortet er? – ohne zu denken. Das ist Art und Weise: modal.'),
+mc('praep','Welche Art von Präposition ist „wegen“ im Satz: „Ich kam wegen Übelkeit nicht.“?',['kausal','lokal', 'temporal', 'modal'],'Warum kam ich nicht? – wegen Übelkeit. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „zwischen“ im Satz: „Das Buch liegt zwischen den Heften.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt das Buch? – zwischen den Heften. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „Nach“ im Satz: „Nach der Schule gehen wir ins Schwimmbad.“?',['temporal','lokal', 'modal', 'kausal'],'Wann gehen wir? – nach der Schule. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „mit“ im Satz: „Sie fährt mit dem Fahrrad zur Schule.“?',['modal','lokal', 'temporal', 'kausal'],'Wie fährt sie? – mit dem Fahrrad. Das ist Art und Weise: modal.'),
+mc('praep','Welche Art von Präposition ist „Dank“ im Satz: „Dank deiner Hilfe habe ich es geschafft.“?',['kausal','lokal', 'temporal', 'modal'],'Warum habe ich es geschafft? – dank deiner Hilfe. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „Während“ im Satz: „Während der Pause spielen wir Fußball.“?',['temporal','lokal', 'modal', 'kausal'],'Wann spielen wir? – während der Pause. Das ist eine Zeit: temporal.'),
+mc('praep','Welche Art von Präposition ist „hinter“ im Satz: „Der Ball liegt hinter dem Tor.“?',['lokal','temporal', 'modal', 'kausal'],'Wo liegt der Ball? – hinter dem Tor. Das ist ein Ort: lokal.'),
+mc('praep','Welche Art von Präposition ist „wegen“ im Satz: „Das Spiel fiel wegen des Regens aus.“?',['kausal','lokal', 'temporal', 'modal'],'Warum fiel das Spiel aus? – wegen des Regens. Das ist ein Grund: kausal.'),
+mc('praep','Welche Art von Präposition ist „Seit“ im Satz: „Seit gestern regnet es.“?',['temporal','lokal', 'modal', 'kausal'],'Wann regnet es? – seit gestern. Das ist eine Zeit: temporal.'),
+mc('praep','Wie ist „in“ in „in einer Woche“ gemeint?',['temporal (Zeit)','lokal (Ort)','modal (Art und Weise)','kausal (Grund)'],'Wann? – in einer Woche. Zeit: temporal.'),
+mc('praep','Wie ist „in“ in „in Mitteleuropa“ gemeint?',['lokal (Ort)','temporal (Zeit)','modal (Art und Weise)','kausal (Grund)'],'Wo? – in Mitteleuropa. Ort: lokal.'),
+mc('praep','Wie ist „aus“ in „aus Versehen“ gemeint?',['modal (Art und Weise)','lokal (Ort)','temporal (Zeit)','kausal (Grund)'],'Wie? – aus Versehen. Art und Weise: modal.'),
+mc('praep','Wie ist „aus“ in „aus Angst“ gemeint?',['kausal (Grund)','lokal (Ort)','temporal (Zeit)','modal (Art und Weise)'],'Warum? – aus Angst. Grund: kausal. Dieselbe Präposition kann verschiedene Bedeutungen haben – frage immer: Wo? Wann? Wie? Warum?'),
+tp('praep','Tippe alle Präpositionen an.','Der Hund liegt unter* dem Tisch.','Präposition: unter.'),
+tp('praep','Tippe alle Präpositionen an.','Wir fahren mit* dem Bus zu* Oma.','Präpositionen: mit, zu.'),
+tp('praep','Tippe alle Präpositionen an.','Nach* der Schule gehe ich in* den Park.','Präpositionen: nach, in.'),
+tp('praep','Tippe alle Präpositionen an.','Vor* dem Haus steht ein Baum, hinter* dem Haus liegt der Garten.','Präpositionen: vor, hinter.'),
+ty('praep','Präposition und Artikel verschmelzen: „in dem“ wird zu …',['im'],'in dem → im'),
+ty('praep','Präposition und Artikel verschmelzen: „zu dem“ wird zu …',['zum'],'zu dem → zum'),
+ty('praep','Präposition und Artikel verschmelzen: „zu der“ wird zu …',['zur'],'zu der → zur'),
+ty('praep','Präposition und Artikel verschmelzen: „an dem“ wird zu …',['am'],'an dem → am'),
+ty('praep','Präposition und Artikel verschmelzen: „bei dem“ wird zu …',['beim'],'bei dem → beim'),
+mc('praep','Was wird aus „von dem“?',['vom','von','vem','vonn'],'von dem → vom'),
+/* ---------- PRÄPOSITIONEN: KASUS ---------- */
+mc('praep','Welchen Kasus verlangt die Präposition „mit“?',['Dativ','Akkusativ','Genitiv'],'mit dem Bus – wem? Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „nach“?',['Dativ','Akkusativ','Genitiv'],'nach dem Unterricht – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „zu“?',['Dativ','Akkusativ','Genitiv'],'zu dem Freund → zum Freund – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „bei“?',['Dativ','Akkusativ','Genitiv'],'bei dem Arzt → beim Arzt – Dativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „für“?',['Akkusativ','Dativ','Genitiv'],'für den Freund – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „durch“?',['Akkusativ','Dativ','Genitiv'],'durch den Park – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „ohne“?',['Akkusativ','Dativ','Genitiv'],'ohne den Hund – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „gegen“?',['Akkusativ','Dativ','Genitiv'],'gegen den Baum – Akkusativ.'),
+mc('praep','Welchen Kasus verlangt die Präposition „wegen“?',['Genitiv','Akkusativ','Dativ'],'wegen des Regens – Genitiv.'),
+mc('praep','Welchen Kasus verlangt die Präposition „während“?',['Genitiv','Akkusativ','Dativ'],'während des Unterrichts – Genitiv.'),
+mc('praep','Welche dieser Präpositionen verlangt immer den Akkusativ?',['durch','mit','bei','von'],'Immer Akkusativ: durch, für, gegen, ohne, um.'),
+mc('praep','Welche dieser Präpositionen verlangt immer den Dativ?',['aus','für','ohne','gegen'],'Immer Dativ: aus, bei, mit, nach, seit, von, zu.'),
+mc('praep','Welche dieser Präpositionen verlangt den Genitiv?',['wegen','mit','für','nach'],'Genitiv: wegen, während, trotz, statt.'),
+mc('praep','Auf, in, an, vor, hinter, neben, über, unter, zwischen: Welchen Kasus verlangen sie auf die Frage „Wo?“?',['Dativ','Akkusativ','Genitiv'],'Wechselpräpositionen: Wo? → Dativ (Der Hund liegt unter dem Tisch).'),
+mc('praep','Auf, in, an, vor, hinter, neben, über, unter, zwischen: Welchen Kasus verlangen sie auf die Frage „Wohin?“?',['Akkusativ','Dativ','Genitiv'],'Wechselpräpositionen: Wohin? → Akkusativ (Der Hund läuft unter den Tisch).'),
+mc('praep','In welchem Kasus steht „dem Tisch“: „Der Hund liegt unter dem Tisch.“?',['Dativ','Akkusativ','Genitiv','Nominativ'],'Wo liegt der Hund? → Dativ.'),
+mc('praep','In welchem Kasus steht „den Tisch“: „Der Hund läuft unter den Tisch.“?',['Akkusativ','Dativ','Genitiv','Nominativ'],'Wohin läuft der Hund? → Akkusativ.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Wir fahren mit ___ Zug. (der Zug)',['dem'],'mit + Dativ: mit dem Zug.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Ich gehe durch ___ Park. (der Park)',['den'],'durch + Akkusativ: durch den Park.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Das Geschenk ist für ___ Mutter. (die Mutter)',['die'],'für + Akkusativ: für die Mutter.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Wegen ___ Regens fällt das Fest aus. (der Regen)',['des'],'wegen + Genitiv: wegen des Regens.'),
+/* ---------- PRONOMEN ---------- */
+mc('pronomen','Wofür benutzt man Personalpronomen (ich, du, er, sie, es …)?',['Sie ersetzen Nomen oder Namen.','Sie beschreiben, wie etwas ist.','Sie sagen, was jemand tut.'],'Beispiel: Mia lacht. Sie freut sich. („Sie“ ersetzt „Mia“.)'),
+mc('pronomen','Welches Pronomen ersetzt „Jonas und ich“?',['wir','ihr','sie','ich'],'„Jonas und ich“ sind zusammen: wir (1. Person Plural).'),
+mc('pronomen','Welches Personalpronomen passt? „___ habt gut aufgepasst.“ (2. Person, Plural)',['Ihr','Du','Wir','Er'],'2. Person Plural im 1. Fall: ihr.'),
+mc('pronomen','Setze ein: „Die Lehrerin hilft ___ bei den Aufgaben.“ (ich, 3. Fall)',['mir','mich','ich','mein'],'Nach „helfen“ steht der 3. Fall: Sie hilft mir.'),
+mc('pronomen','Setze ein: „Ich habe ___ gestern gesehen.“ (du, 4. Fall)',['dich','dir','du','dein'],'4. Fall: Ich sehe dich.'),
+mc('pronomen','Welches Pronomen ersetzt „die Katze“ in „Die Katze schläft.“?',['sie','er','es','wir'],'„die Katze“ ist feminin, also: sie.'),
+mc('pronomen','Welches Pronomen steht für „der Ballon“?',['er','sie','es','ihr'],'„der Ballon“ ist maskulin, also: er.'),
+mc('pronomen','Wie heißt das Personalpronomen der 2. Person Singular im 1. Fall?',['du','dir','dich','dein'],'1. Fall: du · 3. Fall: dir · 4. Fall: dich.'),
+mc('pronomen','Setze ein: „Der Lehrer gibt ___ Hausaufgaben.“ (wir, 3. Fall)',['uns','wir','unser','euch'],'3. Fall von „wir“: uns.'),
+ty('pronomen','Ersetze das Nomen durch ein Pronomen: „Das Kind lacht.“ → ___ lacht.',['es'],'„das Kind“ ist neutral, also: es.'),
+tp('pronomen','Tippe alle Personalpronomen an.','Ich* sehe dich*, aber du* siehst mich* nicht.','Personalpronomen: ich, dich, du, mich.'),
+/* ---------- VERBEN ---------- */
+mc('verb','Wie heißt die Grundform eines Verbs?',['Infinitiv','Stamm','Imperativ','Partizip'],'Der Infinitiv endet auf -en oder -n: lachen, rudern.'),
+mc('verb','Wie schreibt man Verben?',['klein','groß'],'Verben schreibt man klein (außer am Satzanfang).'),
+mc('verb','Was ist der Stamm von „spielen“?',['spiel','spielen','gespielt','spielt'],'Stamm = Infinitiv ohne -en. Daran hängt die Personalendung: spiel-e, spiel-st …'),
+mc('verb','Welche Personalendung hat ein Verb bei „du“ meistens?',['-st','-t','-e','-en'],'du spiel-st, du lach-st, du les-t … meistens -st.'),
+mc('verb','Was geben Verben an?',['was jemand tut oder was geschieht','wie etwas aussieht','wie jemand heißt'],'Verben sind Tätigkeitswörter: lachen, regnen, bauen.'),
+mc('verb','Was bedeutet „konjugieren“?',['Verben beugen (Personalformen bilden)','Nomen in den Plural setzen','Wörter ersetzen'],'Beim Konjugieren hängt man die Personalendung an den Stamm.'),
+mc('verb','Welcher Satz ist ein Imperativ?',['Hol bitte den Drachen!','Ich hole den Drachen.','Er holt den Drachen.','Wir haben den Drachen geholt.'],'Der Imperativ ist die Aufforderungsform.'),
+mc('verb','Wie lautet der Imperativ Singular von „nehmen“?',['Nimm!','Nehm!','Nehmt!','Nehme!'],'Der Stammvokal wechselt von e zu i: nehmen → nimm!'),
+ty('verb','Setze die richtige Form ein: „Du ___ gern Fußball.“ (spielen)',['spielst'],'du spiel-st'),
+ty('verb','Setze die richtige Form ein: „Er ___ ein Buch.“ (lesen)',['liest'],'Bei „lesen“ wechselt der Stammvokal: er liest.'),
+ty('verb','Setze die richtige Form ein: „Ihr ___ im Garten.“ (arbeiten)',['arbeitet'],'ihr arbeit-et'),
+ty('verb','Setze die richtige Form ein: „Du ___ mit dem Fahrrad.“ (fahren)',['fährst'],'fahren: du fährst (a → ä).'),
+ty('verb','Schreibe den Imperativ Plural von „kommen“.',['kommt'],'Plural: Stamm + -t → Kommt!'),
+ty('verb','Schreibe den Imperativ Singular von „lesen“.',['lies'],'e → ie: lesen → lies!'),
+ty('verb','Schreibe den Infinitiv zu „sie lacht“.',['lachen'],'Infinitiv: lachen.'),
+ty('verb','Schreibe den Imperativ Plural von „helfen“.',['helft'],'Plural: Helft!'),
+tp('verb','Tippe alle Verben an.','Die Kinder spielen* im Garten und lachen* laut.','Verben: spielen, lachen.'),
+/* ---------- ZEITFORMEN ---------- */
+mc('zeit','In welcher Zeitform steht der Satz? „Morgen fahren wir ins Museum.“',['Präsens','Präteritum','Perfekt','Futur I'],'Das Präsens kann mit einer Zeitangabe (morgen) auch die Zukunft ausdrücken.'),
+mc('zeit','„Ich werde Forscherin werden.“ steht im …',['Futur I','Präsens','Perfekt','Präteritum'],'werden + Infinitiv = Futur I.'),
+mc('zeit','„Wir haben Fußball gespielt.“ steht im …',['Perfekt','Präteritum','Präsens','Futur I'],'haben + Partizip II (gespielt) = Perfekt.'),
+mc('zeit','„Sie sprang aus dem Korb.“ steht im …',['Präteritum','Perfekt','Plusquamperfekt','Präsens'],'„sprang“ ist eine einteilige Vergangenheitsform: Präteritum.'),
+mc('zeit','„Nachdem sie gelandet war, jubelten alle.“ Welche Zeitform hat „gelandet war“?',['Plusquamperfekt','Perfekt','Präteritum','Futur I'],'war + Partizip II = Plusquamperfekt (Vorvergangenheit).'),
+mc('zeit','Wie bildet man das Futur I?',['werden + Infinitiv','haben/sein + Partizip II','Stamm + -te','hatte/war + Partizip II'],'Beispiel: ich werde entdecken.'),
+mc('zeit','Wie bildet man das Perfekt?',['haben oder sein + Partizip II','werden + Infinitiv','Stamm + -te','nur den Infinitiv'],'Beispiel: ich habe gespielt, er ist gelaufen.'),
+mc('zeit','Wie heißt das Partizip II von „besuchen“?',['besucht','gebesucht','besuchen','besuchte'],'Bei einer Vorsilbe (be-, ver-, ge-) kommt kein weiteres ge- dazu.'),
+mc('zeit','Welches Hilfsverb passt? „Ich ___ nach Hause gelaufen.“',['bin','habe'],'Bei Fortbewegung (laufen, gehen, fahren) nimmt man meist „sein“.'),
+mc('zeit','Wie lautet das Präteritum von „fahren“ (er)?',['fuhr','fahrte','fährt','gefahren'],'„fahren“ ist ein starkes Verb: der Vokal ändert sich (fuhr).'),
+mc('zeit','Welche Zeitform nennt man auch „Vorvergangenheit“?',['Plusquamperfekt','Präteritum','Perfekt','Futur II'],'Das Plusquamperfekt zeigt: Es ist vor etwas anderem Vergangenem passiert.'),
+mc('zeit','Welche Zeitform verwendet man vor allem beim schriftlichen Erzählen, z. B. in Märchen?',['Präteritum','Perfekt','Futur I','Präsens'],'Märchen und Geschichten stehen meist im Präteritum.'),
+mc('zeit','Wann verwendet man häufig das Perfekt?',['wenn man mündlich von Vergangenem erzählt','wenn man ein Märchen schreibt','wenn man Befehle gibt'],'Mündlich sagt man: „Ich habe gestern einen Hund getroffen.“'),
+ty('zeit','Schreibe das Partizip II von „spielen“.',['gespielt'],'ge- + spiel + -t'),
+ty('zeit','Schreibe das Partizip II von „singen“.',['gesungen'],'singen – gesungen'),
+ty('zeit','Setze ins Präteritum: „Sie ___ (spielen) im Garten.“ (Gemeint ist eine einzelne Person: Einzahl.)',['spielte'],'Schwaches Verb: Stamm + -te. (Bei mehreren Personen hieße es „Sie spielten“.)'),
+ty('zeit','Plusquamperfekt: „Nachdem ich gegessen ___ , ging ich schlafen.“ (haben, Präteritum)',['hatte'],'hatte + Partizip II = Plusquamperfekt.'),
+/* ---------- WORTARTEN ERKENNEN ---------- */
+wa('wort','Der [[Hund]] bellt laut.','Nomen','„der Hund“ – Nomen haben einen Artikel und werden großgeschrieben.'),
+wa('wort','Der Hund [[bellt]] laut.','Verb','„bellt“ sagt, was der Hund tut.'),
+wa('wort','Der [[kleine]] Hund schläft.','Adjektiv','„klein“ sagt, wie der Hund ist.'),
+wa('wort','[[Die]] Katze schläft.','Artikel','„die“ begleitet das Nomen „Katze“.'),
+wa('wort','[[Sie]] lacht den ganzen Tag.','Pronomen','„sie“ ersetzt einen Namen oder ein Nomen.'),
+wa('wort','Mein Bruder [[spielt]] Fußball.','Verb','„spielen“ ist eine Tätigkeit.'),
+wa('wort','Wir lesen ein [[spannendes]] Buch.','Adjektiv','„spannend“ beschreibt das Buch.'),
+wa('wort','Das [[Fahrrad]] steht vor dem Haus.','Nomen','das Fahrrad – ein Gegenstand, großgeschrieben.'),
+wa('wort','[[Ich]] habe heute Geburtstag.','Pronomen','„ich“ ist ein Personalpronomen.'),
+wa('wort','[[Ein]] Ballon steigt auf.','Artikel','„ein“ ist ein unbestimmter Artikel.'),
+wa('wort','Das Wasser ist [[kalt]].','Adjektiv','„kalt“ sagt, wie das Wasser ist.'),
+wa('wort','Die Kinder [[laufen]] zum Bus.','Verb','„laufen“ – Infinitiv auf -en, eine Tätigkeit.'),
+wa('wort','Wir haben großen [[Hunger]].','Nomen','Auch Gefühle und Zustände können Nomen sein (der Hunger).'),
+tp('wort','Tippe alle Nomen an.','Der Hund* jagt die Katze* durch den Garten*.','Nomen: Hund, Katze, Garten.'),
+tp('wort','Tippe alle Artikel an.','Der* Junge schenkt der* Lehrerin eine* Blume.','Artikel: der, der, eine.'),
+tp('wort','Tippe alle Adjektive an.','Der kleine* Vogel singt ein schönes* Lied.','Adjektive: kleine, schönes.'),
+tp('wort','Tippe alle Verben an.','Futura erfindet* eine Maschine und baut* sie am Wochenende.','Verben: erfindet, baut.'),
+wa('wort','Der Hund liegt [[unter]] dem Tisch.','Präposition','„unter“ steht vor einem Nomen und gibt ein Verhältnis an (Ort).'),
+wa('wort','Wir fahren [[mit]] dem Bus.','Präposition','„mit“ steht vor „dem Bus“ – eine Präposition (Verhältniswort).'),
+wa('wort','Sie wartet [[vor]] dem Kino.','Präposition','„vor“ ist eine Präposition (lokal: Wo?).'),
+wa('wort','Ich bleibe [[bis]] zehn Uhr auf.','Präposition','„bis“ ist eine Präposition (temporal: Wann?).'),
+wa('wort','Das Spiel fiel [[wegen]] des Regens aus.','Präposition','„wegen“ ist eine Präposition (kausal: Warum?).'),
+tp('wort','Tippe alle Präpositionen an.','Der Vogel sitzt auf* dem Dach und singt für* uns.','Präpositionen: auf, für.'),
+/* ---------- ERGÄNZUNGEN (damit jedes Thema mindestens 20 Fragen hat) ---------- */
+mc('nomen','Welcher Artikel passt zu „Erfinderin“?',['die','der','das'],'Die Endung -in zeigt eine weibliche Person: die Erfinderin.'),
+mc('nomen','Wie heißt der Plural von „das Genie“?',['die Genies','die Genien','die Genie','die Genier'],'Plural: die Genies.'),
+mc('nomen','Wie heißt der Plural von „die Uhr“?',['die Uhren','die Uhre','die Ühre','die Uhrs'],'die Uhr – die Uhren.'),
+mc('nomen','Wie heißt der Plural von „der Baum“?',['die Bäume','die Baume','die Baumen','die Baums'],'Der Vokal wird zum Umlaut: Baum → Bäume.'),
+mc('nomen','Welchen Numerus hat „der Wecker“?',['Singular','Plural'],'Ein einzelner Wecker = Singular. Plural: die Wecker.'),
+mc('nomen','Welches Wort ist ein Nomen?',['die Freundschaft','freundlich','befreunden','freundlicher'],'„die Freundschaft“ hat einen Artikel und wird großgeschrieben.'),
+mc('nomen','Welches Genus hat „die Zeit“?',['feminin','maskulin','neutral'],'Der Artikel „die“ zeigt: feminin.'),
+ty('nomen','Schreibe den Plural von „die Minute“. (mit Artikel)',['die Minuten','Minuten'],'die Minute – die Minuten.'),
+
+mc('pronomen','Welches Pronomen ersetzt „die Kinder“ in „Die Kinder spielen.“?',['sie','er','es','wir'],'Mehrere Personen (3. Person Plural): sie.'),
+mc('pronomen','Welches Pronomen passt? „___ liest ein Buch.“ (3. Person, Singular, maskulin)',['Er','Ihr','Wir','Du'],'3. Person Singular maskulin: er.'),
+mc('pronomen','Setze ein: „Ich schenke ___ ein Buch.“ (du, 3. Fall)',['dir','dich','du','dein'],'schenken + 3. Fall: Ich schenke dir ein Buch.'),
+mc('pronomen','Setze ein: „Wir besuchen ___ morgen.“ (ihr, 4. Fall)',['euch','ihr','eurer','uns'],'4. Fall von „ihr“: euch.'),
+mc('pronomen','Setze ein: „Das ist mein Hund. Ich mag ___ sehr.“ (er, 4. Fall)',['ihn','ihm','er','sein'],'4. Fall von „er“: ihn.'),
+mc('pronomen','Setze ein: „Ich gebe ___ das Heft.“ (sie, Singular, 3. Fall)',['ihr','sie','ihre','ihm'],'3. Fall von „sie“ (Singular): ihr.'),
+mc('pronomen','Welches Pronomen ersetzt „das Auto“?',['es','er','sie','ihm'],'„das Auto“ ist neutral, also: es.'),
+ty('pronomen','Setze ein: „Die Lehrerin lobt ___ .“ (wir, 4. Fall)',['uns'],'4. Fall von „wir“: uns.'),
+ty('pronomen','Setze ein: „Ich rufe ___ an.“ (er, 4. Fall)',['ihn'],'4. Fall von „er“: ihn.'),
+tp('pronomen','Tippe alle Personalpronomen an.','Wir* besuchen euch*, weil ihr* uns* eingeladen habt.','Personalpronomen: wir, euch, ihr, uns.'),
+
+mc('verb','Wie lautet der Imperativ Plural von „suchen“?',['Sucht!','Such!','Suche!','Suchen!'],'Plural: Stamm + -t → Sucht!'),
+mc('verb','Welche Personalendung hat ein Verb bei „ihr“?',['-t','-st','-e','-en'],'ihr spiel-t, ihr lach-t, ihr arbeit-et.'),
+ty('verb','Setze die richtige Form ein: „Sie ___ mir beim Experiment.“ (helfen; gemeint ist eine einzelne Person: Einzahl)',['hilft'],'Der Stammvokal wechselt: helfen → sie hilft.'),
+
+mc('zeit','Welche Zeitform ist das? „Der Ballon landete sanft.“',['Präteritum','Perfekt','Plusquamperfekt','Präsens'],'„landete“ ist eine einteilige Vergangenheitsform: Präteritum.'),
+mc('zeit','Welche Zeitform ist das? „Er ist gestern nach Berlin gefahren.“',['Perfekt','Präteritum','Futur I','Präsens'],'ist + Partizip II (gefahren) = Perfekt.'),
+mc('zeit','Welche Zeitform ist das? „In zehn Jahren werden wir fliegende Autos haben.“',['Futur I','Präsens','Perfekt','Präteritum'],'werden + Infinitiv = Futur I.'),
+
+wa('wort','Die [[Erfinderin]] baut eine Maschine.','Nomen','„die Erfinderin“ – eine Person, großgeschrieben.'),
+wa('wort','Meine Schwester [[liest]] gern.','Verb','„lesen“ ist eine Tätigkeit.'),
+wa('wort','Wir sehen einen [[hohen]] Turm.','Adjektiv','„hoch“ sagt, wie der Turm ist.')
+];
+
+/* ============================================================
+   SCHWERE FRAGEN (Fachbegriffe richtig benennen, selbst bilden, selbst eintippen)
+   Diese Fragen sind mit h:true markiert und werden bei jeder Runde bevorzugt gezogen.
+   ============================================================ */
+const HARD=[
+/* ---------- FACHBEGRIFFE: allgemein (fach) ---------- */
+mc('fach','Wie heißt das grammatische Geschlecht eines Nomens (maskulin, feminin, neutral)?',['Genus','Numerus','Kasus','Tempus'],'Genus = grammatisches Geschlecht.'),
+mc('fach','Wie heißt die Zahl eines Nomens (Einzahl oder Mehrzahl)?',['Numerus','Genus','Kasus','Tempus'],'Numerus = Singular oder Plural.'),
+mc('fach','Wie heißt der Fall eines Nomens (z. B. Dativ)?',['Kasus','Genus','Numerus','Tempus'],'Kasus = Fall. Es gibt vier: Nominativ, Genitiv, Dativ, Akkusativ.'),
+mc('fach','Wie heißt die Zeitform eines Verbs?',['Tempus','Kasus','Genus','Numerus'],'Tempus = Zeitform (Plural: Tempora).'),
+mc('fach','Wie nennt man das Verändern eines Verbs nach Person und Zahl („ich spiele, du spielst …“)?',['Konjugieren','Deklinieren','Steigern','Zerlegen'],'Verben werden konjugiert, Nomen werden dekliniert, Adjektive werden gesteigert.'),
+mc('fach','Wie nennt man das Verändern eines Nomens nach dem Fall („der Hund, des Hundes, dem Hund …“)?',['Deklinieren','Konjugieren','Steigern','Zerlegen'],'Nomen werden dekliniert.'),
+mc('fach','Wie nennt man das Verändern eines Adjektivs („schön, schöner, am schönsten“)?',['Steigern','Konjugieren','Deklinieren','Zerlegen'],'Adjektive werden gesteigert (Komparation).'),
+mc('fach','Welcher Fachbegriff gehört zu „Eigenschaftswort“?',['Adjektiv','Nomen','Verb','Präposition'],'Eigenschaftswort = Adjektiv.'),
+mc('fach','Welcher Fachbegriff gehört zu „Tätigkeitswort“ (Tuwort)?',['Verb','Nomen','Adjektiv','Pronomen'],'Tätigkeitswort = Verb.'),
+mc('fach','Welcher Fachbegriff gehört zu „Fürwort“?',['Pronomen','Artikel','Präposition','Adjektiv'],'Fürwort = Pronomen (es steht für ein Nomen).'),
+mc('fach','Welcher Fachbegriff gehört zu „Verhältniswort“?',['Präposition','Pronomen','Artikel','Adjektiv'],'Verhältniswort = Präposition.'),
+mc('fach','Welcher Fachbegriff gehört zu „Begleiter“ des Nomens (der, die, das, ein, eine)?',['Artikel','Pronomen','Präposition','Adjektiv'],'Artikel begleiten das Nomen.'),
+ty('fach','Wie heißt das männliche Genus? (Fachbegriff)',['Maskulinum','maskulin'],'maskulin = männlich (der Hund).'),
+ty('fach','Wie heißt das sächliche Genus? (Fachbegriff)',['Neutrum','neutral'],'neutral = sächlich (das Kind).'),
+ty('fach','Wie heißt die Mehrzahl als Fachbegriff?',['Plural'],'Plural = Mehrzahl, Singular = Einzahl.'),
+/* ---------- FACHBEGRIFFE: Steigerung ---------- */
+mc('fach','Wie heißen die drei Steigerungsstufen?',['Positiv, Komparativ, Superlativ','Singular, Plural, Dual','Präsens, Futur, Perfekt','Nominativ, Dativ, Akkusativ'],'schön (Positiv) – schöner (Komparativ) – am schönsten (Superlativ).'),
+mc('fach','In welcher Steigerungsstufe steht „größer“?',['Komparativ','Superlativ','Positiv','Perfekt'],'Komparativ = Vergleichsstufe: groß – größer – am größten.'),
+mc('fach','In welcher Steigerungsstufe steht „am schnellsten“?',['Superlativ','Komparativ','Positiv','Präsens'],'Superlativ = Höchststufe.'),
+ty('fach','Wie heißt die Grundstufe („klug“) als Fachbegriff?',['Positiv'],'Positiv = Grundstufe: klug – klüger – am klügsten.'),
+ty('fach','Steigere: gut – ___ – am besten',['besser'],'Unregelmäßig: gut – besser – am besten.'),
+ty('fach','Steigere: viel – mehr – am ___',['meisten'],'Unregelmäßig: viel – mehr – am meisten.'),
+ty('fach','Steigere: hoch – höher – am ___',['höchsten'],'hoch – höher – am höchsten.'),
+/* ---------- FACHBEGRIFFE: Zeitformen ---------- */
+mc('fach','Welche Zeitform ist „Der Hund hat gebellt.“?',['Perfekt','Präteritum','Plusquamperfekt','Futur'],'Perfekt = haben/sein im Präsens + Partizip II.'),
+mc('fach','Welche Zeitform ist „Der Hund bellte.“?',['Präteritum','Perfekt','Plusquamperfekt','Präsens'],'Präteritum = einfache Vergangenheit.'),
+mc('fach','Welche Zeitform ist „Der Hund hatte gebellt.“?',['Plusquamperfekt','Perfekt','Präteritum','Futur'],'Plusquamperfekt = hatte/war + Partizip II (Vorvergangenheit).'),
+mc('fach','Welche Zeitform ist „Der Hund wird bellen.“?',['Futur','Perfekt','Präsens','Präteritum'],'Futur = werden + Infinitiv.'),
+mc('fach','Welche beiden Zeitformen werden mit einem Hilfsverb und dem Partizip II gebildet?',['Perfekt und Plusquamperfekt','Präsens und Präteritum','Präteritum und Futur','Präsens und Futur'],'Perfekt: hat gespielt. Plusquamperfekt: hatte gespielt.'),
+mc('fach','Wie heißt „gespielt“ in „Sie hat gespielt.“?',['Partizip II','Infinitiv','Imperativ','Präteritum'],'Partizip II (Partizip Perfekt) wird für Perfekt und Plusquamperfekt gebraucht.'),
+mc('fach','Wie heißt die Grundform „spielen“?',['Infinitiv','Imperativ','Partizip II','Präteritum'],'Infinitiv = Grundform.'),
+mc('fach','In welcher Form steht das Verb in „Spiel mit mir!“?',['Imperativ','Infinitiv','Präteritum','Futur'],'Imperativ = Befehlsform.'),
+ty('fach','Wie heißt die Zeitform der Vorvergangenheit? (Fachbegriff)',['Plusquamperfekt'],'Plusquamperfekt: Sie hatte gespielt.'),
+ty('fach','Wie heißt die einfache Vergangenheit (ich spielte)? (Fachbegriff)',['Präteritum'],'Präteritum: ich spielte.'),
+ty('fach','Wie heißt die Zeitform „ich habe gespielt“? (Fachbegriff)',['Perfekt'],'Perfekt: ich habe gespielt.'),
+ty('fach','Wie heißt die Zeitform der Zukunft? (Fachbegriff)',['Futur','Futur I'],'Futur: ich werde spielen.'),
+mc('fach','Welche Person und Zahl ist „wir spielen“?',['1. Person Plural','1. Person Singular','3. Person Plural','2. Person Plural'],'wir = 1. Person Plural.'),
+mc('fach','Welche Person und Zahl ist „sie spielt“?',['3. Person Singular','3. Person Plural','2. Person Singular','1. Person Singular'],'sie (eine Person) = 3. Person Singular.'),
+mc('fach','Welche Person und Zahl ist „ihr spielt“?',['2. Person Plural','2. Person Singular','3. Person Plural','1. Person Plural'],'ihr = 2. Person Plural.'),
+/* ---------- FACHBEGRIFFE: Pronomen, Artikel, Präposition ---------- */
+mc('fach','Was für ein Pronomen ist „mein“ in „Das ist mein Hund.“?',['Possessivpronomen','Personalpronomen','Artikel','Präposition'],'Possessivpronomen zeigen Besitz an: mein, dein, sein, ihr, unser, euer.'),
+mc('fach','Was für Wörter sind „ich, du, er, sie, es“?',['Personalpronomen','Possessivpronomen','Artikel','Adjektive'],'Personalpronomen stehen für Personen oder Dinge.'),
+mc('fach','Was für ein Artikel ist „ein“ in „ein Hund“?',['unbestimmter Artikel','bestimmter Artikel','Possessivpronomen','Personalpronomen'],'ein, eine = unbestimmter Artikel; der, die, das = bestimmter Artikel.'),
+ty('fach','Wie heißen Wörter wie „ich, du, er, wir“? (ein Wort, Fachbegriff)',['Personalpronomen','Personalpronomina'],'Personalpronomen.'),
+ty('fach','Wie heißen Wörter wie „mein, dein, unser“? (ein Wort, Fachbegriff)',['Possessivpronomen','Possessivpronomina'],'Possessivpronomen zeigen Besitz an.'),
+ty('fach','Wie heißt eine Präposition, die einen Grund angibt („wegen“)? (Fachbegriff)',['kausal'],'kausal = Grund → Warum?'),
+ty('fach','Wie heißt eine Präposition, die eine Zeit angibt („seit“)? (Fachbegriff)',['temporal'],'temporal = Zeit → Wann?'),
+ty('fach','Wie heißt eine Präposition, die die Art und Weise angibt („mit“)? (Fachbegriff)',['modal'],'modal = Art und Weise → Wie?'),
+ty('fach','Wie heißt eine Präposition, die einen Ort angibt („unter“)? (Fachbegriff)',['lokal'],'lokal = Ort → Wo?'),
+/* ---------- FACHBEGRIFFE: Bestimmen ---------- */
+mc('fach','Bestimme „einer Katze“ in: „Ich gebe einer Katze Futter.“',['Dativ, Singular, feminin','Akkusativ, Singular, feminin','Dativ, Plural, feminin','Dativ, Singular, maskulin'],'Wem gebe ich Futter? – einer Katze: Dativ. Eine Katze = Singular, feminin.'),
+mc('fach','Bestimme „den Hund“ in: „Ich sehe den Hund.“',['Akkusativ, Singular, maskulin','Dativ, Singular, maskulin','Akkusativ, Plural, maskulin','Nominativ, Singular, maskulin'],'Wen sehe ich? – den Hund: Akkusativ, Singular, maskulin.'),
+mc('fach','Bestimme „des Lehrers“ in: „Das ist das Buch des Lehrers.“',['Genitiv, Singular, maskulin','Dativ, Singular, maskulin','Genitiv, Plural, maskulin','Nominativ, Singular, maskulin'],'Wessen Buch? – des Lehrers: Genitiv, Singular, maskulin.'),
+mc('fach','Bestimme „dem Mädchen“ in: „Ich helfe dem Mädchen.“',['Dativ, Singular, neutral','Dativ, Singular, feminin','Akkusativ, Singular, neutral','Dativ, Plural, neutral'],'Wem helfe ich? – dem Mädchen: Dativ. Das Mädchen hat das Genus neutral.'),
+mc('fach','Bestimme „die Kinder“ in: „Die Kinder lachen.“',['Nominativ, Plural','Akkusativ, Plural','Nominativ, Singular','Genitiv, Plural'],'Wer lacht? – die Kinder: Nominativ, Plural.'),
+tp('fach','Tippe alle Wörter im Genitiv an.','Das Auto des* Lehrers* steht vor der Schule.','Genitiv: des Lehrers (Wessen Auto?). „der Schule“ ist Dativ.'),
+tp('fach','Tippe alle Wörter im Dativ an.','Ich helfe dem* Lehrer* bei der* Arbeit*.','Dativ: dem Lehrer, der Arbeit (Wem?).'),
+tp('fach','Tippe alle Nomen im Plural an.','Die Kinder* sehen die Hunde* und die Katze.','Plural: Kinder, Hunde. „Katze“ ist Singular.'),
+tp('fach','Tippe alle Adjektive im Komparativ an.','Der Turm ist höher* als das Haus.','Komparativ: höher.'),
+tp('fach','Tippe alle Verben im Präteritum an.','Wir spielten* gestern Fußball und gewannen*.','Präteritum: spielten, gewannen.'),
+/* ---------- SCHWER in den anderen Themen: Nomen ---------- */
+ty('nomen','Bilde den Genitiv Singular: „der Lehrer“ → (mit Artikel)',['des Lehrers'],'der Lehrer → des Lehrers.'),
+ty('nomen','Bilde den Dativ Plural: „das Kind“ → (mit Artikel)',['den Kindern'],'das Kind → den Kindern (Dativ Plural endet auf -n).'),
+ty('nomen','Bilde den Akkusativ Singular: „der Junge“ → (mit Artikel)',['den Jungen'],'der Junge → den Jungen.'),
+ty('nomen','Schreibe den Plural von „der Zahn“. (mit Artikel)',['die Zähne'],'Umlaut: Zahn → Zähne.'),
+ty('nomen','Schreibe den Plural von „das Buch“. (mit Artikel)',['die Bücher'],'Umlaut: Buch → Bücher.'),
+ty('nomen','Schreibe den Plural von „die Maus“. (mit Artikel)',['die Mäuse'],'Umlaut: Maus → Mäuse.'),
+/* ---------- SCHWER: Pronomen ---------- */
+ty('pronomen','Setze das richtige Pronomen ein: „Ich gebe ___ (Mia) das Buch.“',['ihr'],'Wem gebe ich das Buch? – ihr (Dativ).'),
+ty('pronomen','Setze das richtige Pronomen ein: „Ich sehe ___ (Ben).“',['ihn'],'Wen sehe ich? – ihn (Akkusativ).'),
+ty('pronomen','Setze das richtige Pronomen ein: „Wir danken ___ (den Lehrern).“',['ihnen'],'Wem danken wir? – ihnen (Dativ Plural).'),
+ty('pronomen','Setze das richtige Pronomen ein: „Das Buch gehört ___ (ich).“',['mir'],'Wem gehört das Buch? – mir (Dativ).'),
+mc('pronomen','Welches Wort ist ein Possessivpronomen?',['unser','uns','wir','ihn'],'unser zeigt Besitz an (unser Haus).'),
+mc('pronomen','Wie lautet der Akkusativ von „er“?',['ihn','ihm','ihr','sein'],'er – ihn (Akkusativ) – ihm (Dativ).'),
+/* ---------- SCHWER: Verben ---------- */
+ty('verb','Bilde die 2. Person Singular von „fahren“: du ___',['fährst'],'fahren → du fährst (Umlaut).'),
+ty('verb','Bilde die 3. Person Singular von „sehen“: er ___',['sieht'],'sehen → er sieht (e → ie).'),
+ty('verb','Bilde den Imperativ Singular von „lesen“: ___ !',['lies'],'lesen → Lies!'),
+ty('verb','Bilde den Imperativ Singular von „nehmen“: ___ !',['nimm'],'nehmen → Nimm!'),
+ty('verb','Bilde den Imperativ Plural von „laufen“: ___ !',['lauft'],'laufen → Lauft!'),
+ty('verb','Wie heißt der Infinitiv von „sie gibt“?',['geben'],'sie gibt → geben.'),
+/* ---------- SCHWER: Zeitformen ---------- */
+ty('zeit','Präteritum von „gehen“: ich ___',['ging'],'gehen – ging – gegangen.'),
+ty('zeit','Präteritum von „denken“: er ___',['dachte'],'denken – dachte – gedacht.'),
+ty('zeit','Perfekt von „essen“: Er hat ___',['gegessen'],'essen – aß – gegessen.'),
+ty('zeit','Perfekt von „bringen“: Sie hat ___',['gebracht'],'bringen – brachte – gebracht.'),
+ty('zeit','Plusquamperfekt von „schreiben“: Ich hatte ___',['geschrieben'],'schreiben – schrieb – geschrieben.'),
+ty('zeit','Futur von „spielen“: Wir ___ spielen.',['werden'],'Futur = werden + Infinitiv.'),
+mc('zeit','Bei welchem Verb wird das Perfekt mit „sein“ gebildet?',['laufen','lesen','spielen','kaufen'],'Er ist gelaufen. (Bewegung: sein.) Dagegen: hat gelesen, hat gespielt, hat gekauft.'),
+/* ---------- SCHWER: Präpositionen ---------- */
+mc('praep','Wie nennt man die Präpositionen „an, auf, hinter, in, neben, über, unter, vor, zwischen“, die Dativ oder Akkusativ verlangen?',['Wechselpräpositionen','Hilfspräpositionen','Zeitpräpositionen','Grundpräpositionen'],'Wechselpräpositionen: Wo? → Dativ, Wohin? → Akkusativ.'),
+mc('praep','Welche Art von Präposition ist „dank“ in „Dank deiner Hilfe …“?',['kausal','lokal','temporal','modal'],'Warum? – dank deiner Hilfe. Grund: kausal.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Die Katze springt auf ___ Tisch. (der Tisch, Wohin?)',['den'],'Wohin? → Akkusativ: auf den Tisch.'),
+ty('praep','Ergänze den Artikel im richtigen Kasus: Die Katze sitzt auf ___ Tisch. (der Tisch, Wo?)',['dem'],'Wo? → Dativ: auf dem Tisch.'),
+/* ---------- SCHWER: Wortarten erkennen ---------- */
+wa('wort','Das [[Lesen]] macht mir Spaß.','Nomen','Verben können zu Nomen werden (das Lesen) – sie werden großgeschrieben und haben einen Artikel.'),
+wa('wort','Ich freue mich auf das [[Spielen]].','Nomen','„das Spielen“ – ein Verb, das zum Nomen geworden ist.'),
+wa('wort','Sie ist [[größer]] als ich.','Adjektiv','„größer“ ist der Komparativ des Adjektivs „groß“.'),
+wa('wort','Das war das [[schönste]] Geschenk.','Adjektiv','„schönste“ ist der Superlativ des Adjektivs „schön“.'),
+wa('wort','Wir gehen [[ohne]] dich.','Präposition','„ohne“ steht vor einem Pronomen und gibt ein Verhältnis an.'),
+wa('wort','Ich gebe [[ihm]] das Buch.','Pronomen','„ihm“ ist ein Personalpronomen im Dativ.'),
+];
+HARD.forEach(q=>{q.h=true;BANK.push(q)});
+
+
+
+const TOPICS=[
+ {id:'all',   name:'Alles gemischt',     d:'Fragen aus allen Themen', wide:true},
+ {id:'nomen', name:'Nomen',              d:'Genus, Numerus, Kasus, Artikel'},
+ {id:'pronomen',name:'Pronomen',         d:'ich, du, er … in allen Fällen'},
+ {id:'verb',  name:'Verben',             d:'Infinitiv, Personalformen, Imperativ'},
+ {id:'zeit',  name:'Zeitformen',         d:'Präsens bis Plusquamperfekt'},
+ {id:'praep', name:'Präpositionen',      d:'Arten und Kasus'},
+ {id:'wort',  name:'Wortarten erkennen', d:'Nomen, Verb, Adjektiv, Artikel, Pronomen, Präposition'},
+ {id:'fach',  name:'Fachbegriffe (schwer)', d:'Genus, Kasus, Tempus, Steigerung und Co. richtig benennen', wide:true}
+];
+const TAGNAME={nomen:'Nomen',pronomen:'Pronomen',verb:'Verben',zeit:'Zeitformen',praep:'Präpositionen',fach:'Fachbegriffe',wort:'Wortarten erkennen'};
+
+/* ---------------- Hilfsfunktionen ---------------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFC').replace(/[„“”"'’.!?,;:]/g,'').replace(/\s+/g,' ').trim();
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('head').classList.toggle('compact',id!=='s-start');window.scrollTo(0,0)}
+function plain(q){return q.t==='wa'?q.s.replace(/\[\[|\]\]/g,'■'):q.q}
+
+/* ---------------- Start-Bildschirm ---------------- */
+const N_QUESTIONS=20;
+let sel={topic:'all'};
+function buildStart(){
+  const t=$('topics');t.innerHTML='';
+  TOPICS.forEach(tp=>{
+    const b=el('button','topic'+(tp.wide?' wide':''));b.type='button';
+    b.append(el('b',null,tp.name),el('span',null,tp.d));
+    b.setAttribute('aria-pressed',String(sel.topic===tp.id));
+    b.onclick=()=>{sel.topic=tp.id;buildStart()};
+    t.append(b);
+  });
+}
+
+/* ---------------- Quiz-Ablauf ---------------- */
+let G=null;
+let S={name:'',topic:'all',total:0,rounds:0,over:true};   /* Serie = mehrere Runden */
+function startQuiz(newSeries){
+  if(newSeries!==false||S.over)S={name:$('name').value.trim(),topic:sel.topic,total:0,rounds:0,over:false};
+  const pool=S.topic==='all'?BANK:BANK.filter(q=>q.c===S.topic);
+  const hard=shuffle(pool.filter(q=>q.h)),easy=shuffle(pool.filter(q=>!q.h));
+  const nH=Math.min(hard.length,Math.max(Math.ceil(N_QUESTIONS*0.6),N_QUESTIONS-easy.length));
+  const list=shuffle(hard.slice(0,nH).concat(easy.slice(0,N_QUESTIONS-nH))).slice(0,N_QUESTIONS);
+  G={list,i:0,score:0,miss:[],name:S.name,topic:S.topic,done:false};
+  show('s-quiz');render();
+}
+
+/* ---------------- Hall of Fame (wird nur auf diesem Gerät gespeichert) ---------------- */
+const HOF_KEY='wq5_hof_v1';let hofMem=[],hofOK=true;
+function hofLoad(){if(!hofOK)return hofMem;try{const r=JSON.parse(localStorage.getItem(HOF_KEY)||'[]');return Array.isArray(r)?r:[]}catch(e){hofOK=false;return hofMem}}
+function hofSave(a){hofMem=a;try{localStorage.setItem(HOF_KEY,JSON.stringify(a))}catch(e){hofOK=false}}
+function hofSorted(a){return a.slice().sort((x,y)=>y.s-x.s||x.r-y.r||x.id-y.id)}
+function topicName(id){return id==='all'?'Alles gemischt':TAGNAME[id]}
+function renderHof(box,hlId,limit){
+  limit=limit||10;box.innerHTML='';
+  box.append(el('h2',null,'🏆 Hall of Fame'));
+  const all=hofSorted(hofLoad());
+  if(!all.length){box.append(el('p','info','Noch kein Eintrag – sei die Erste oder der Erste!'));return}
+  const medal=['🥇','🥈','🥉'];
+  const row=(e,i)=>{
+    const d=el('div','hrow'+(e.id===hlId?' me':''));
+    d.append(el('span','rk',i<3?medal[i]:String(i+1)));
+    const nm=el('span','hn',e.n||'Anonym');nm.append(el('small',null,topicName(e.t)+' · '+e.d));d.append(nm);
+    d.append(el('span','hs',e.s+' in Folge'));
+    d.append(el('span','hr',e.r+(e.r===1?' Runde':' Runden')));
+    return d;
+  };
+  all.slice(0,limit).forEach((e,i)=>box.append(row(e,i)));
+  const hi=all.findIndex(e=>e.id===hlId);
+  if(hi>=limit){box.append(el('p','dots','…'));box.append(row(all[hi],hi))}
+}
+function setProof(){
+  const n=G.list.length;
+  $('proof').textContent=(G.name||'Ohne Namen')+' · '+topicName(G.topic)+' · '+G.score+'/'+n+(S.over?' · Serie: '+S.total+' in Folge ('+S.rounds+(S.rounds===1?' Runde':' Runden')+')':'')+' · '+new Date().toLocaleDateString('de-DE');
+}
+function seriesRunning(){
+  S.over=false;
+  const b=$('serie');b.className='serie run';b.innerHTML='';
+  const l1=el('div');l1.append('🔥 Fehlerfreie Runde! Deine Serie: ');l1.append(el('b',null,S.total+' richtig in Folge'));b.append(l1);
+  b.append(el('div',null,'Runde '+S.rounds+' geschafft. Spiele weiter – bei der ersten Runde mit einem Fehler endet die Serie.'));
+  $('again').textContent='Nächste Runde';$('again').onclick=()=>startQuiz(false);
+  $('again').style.display='';$('endser').style.display='';$('menu').style.display='none';
+  renderHof($('hof'),null);setProof();
+}
+function endSeries(){
+  S.over=true;
+  const e={id:Date.now(),n:S.name,s:S.total,r:S.rounds,t:S.topic,d:new Date().toLocaleDateString('de-DE')};
+  const all=hofLoad();all.push(e);hofSave(all);
+  const rank=hofSorted(all).findIndex(x=>x.id===e.id)+1;
+  const b=$('serie');b.className='serie';b.innerHTML='';
+  const l1=el('div');l1.append('Serie beendet: ');l1.append(el('b',null,S.total+' richtig in Folge'));l1.append(' in '+S.rounds+(S.rounds===1?' Runde':' Runden'));b.append(l1);
+  b.append(el('div',null,'Das ist Platz '+rank+' in der Hall of Fame'+(rank===1?' – neuer Rekord! 🎉':'.')));
+  $('again').textContent='Neue Serie starten';$('again').onclick=()=>startQuiz(true);
+  $('again').style.display='';$('endser').style.display='none';$('menu').style.display='';
+  renderHof($('hof'),e.id);setProof();
+}
+function render(){
+  const q=G.list[G.i];G.done=false;
+  $('prog').textContent='Frage '+(G.i+1)+' von '+G.list.length;
+  $('barfill').style.width=(G.i/G.list.length*100)+'%';
+  $('pts').textContent=G.score+(G.score===1?' Punkt':' Punkte');
+  $('tag').textContent=TAGNAME[q.c];
+  $('q').textContent=q.q;
+  const b=$('body');b.innerHTML='';
+  const fb=$('fb');fb.className='fb';fb.innerHTML='';
+  const nx=$('next');nx.classList.remove('on');
+  nx.textContent=(G.i===G.list.length-1)?'Ergebnis ansehen':'Weiter';
+  if(q.t==='mc')renderMC(q,b);
+  if(q.t==='wa')renderWA(q,b);
+  if(q.t==='tp')renderTP(q,b);
+  if(q.t==='ty')renderTY(q,b);
+}
+function finish(q,ok,given,correctText){
+  if(G.done)return;G.done=true;
+  if(ok)G.score++;else G.miss.push({q:plain(q),given,correct:correctText,e:q.e});
+  $('pts').textContent=G.score+(G.score===1?' Punkt':' Punkte');
+  $('barfill').style.width=((G.i+1)/G.list.length*100)+'%';
+  const fb=$('fb');fb.className='fb on '+(ok?'ok':'bad');fb.innerHTML='';
+  fb.append(el('h3',null,ok?'✓ Richtig!':'✗ Leider falsch.'));
+  if(!ok){const p=el('p');p.append('Richtig wäre: ');p.append(el('span','corr',correctText));fb.append(p)}
+  if(q.e)fb.append(el('p',null,q.e));
+  const nx=$('next');nx.classList.add('on');
+  setTimeout(()=>{nx.scrollIntoView({behavior:'smooth',block:'nearest'})},60);
+}
+
+/* Multiple Choice */
+function renderMC(q,b){
+  const right=q.o[0];const opts=shuffle(q.o);
+  const box=el('div','opts'+(opts.length===2?' two':''));
+  opts.forEach((o,i)=>{
+    const btn=el('button','opt');btn.type='button';
+    btn.append(el('span','l','ABCD'[i]),el('span',null,o));
+    btn.onclick=()=>{
+      if(G.done)return;
+      box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      const ok=o===right;
+      btn.classList.add(ok?'ok':'bad');
+      if(!ok)box.querySelectorAll('button').forEach((x,j)=>{if(opts[j]===right)x.classList.add('ok')});
+      finish(q,ok,o,right);
+    };
+    box.append(btn);
+  });
+  b.append(box);
+}
+/* Wortart bestimmen */
+function renderWA(q,b){
+  const p=el('p','sent');
+  q.s.split(/(\[\[.+?\]\])/).forEach(part=>{
+    if(part.startsWith('[['))p.append(el('mark',null,part.slice(2,-2)));else p.append(part);
+  });
+  b.append(p);
+  const box=el('div','opts two');
+  WA.forEach(o=>{
+    const btn=el('button','opt',o);btn.type='button';
+    btn.onclick=()=>{
+      if(G.done)return;
+      box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      const ok=o===q.a;btn.classList.add(ok?'ok':'bad');
+      if(!ok)box.querySelectorAll('button').forEach(x=>{if(x.textContent===q.a)x.classList.add('ok')});
+      finish(q,ok,o,q.a);
+    };
+    box.append(btn);
+  });
+  b.append(box);
+}
+/* Wörter antippen */
+function renderTP(q,b){
+  const toks=q.s.split(' ').map(t=>({txt:t.replace(/\*/g,''),ok:t.includes('*'),on:false}));
+  const box=el('div','words');
+  toks.forEach(t=>{
+    const w=el('button','w',t.txt);w.type='button';w.setAttribute('aria-pressed','false');
+    w.onclick=()=>{if(G.done)return;t.on=!t.on;w.setAttribute('aria-pressed',String(t.on));chk.disabled=!toks.some(x=>x.on)};
+    t.btn=w;box.append(w);
+  });
+  const chk=el('button','check','Prüfen');chk.type='button';chk.disabled=true;
+  chk.onclick=()=>{
+    if(G.done)return;chk.disabled=true;
+    let ok=true;
+    toks.forEach(t=>{
+      t.btn.disabled=true;t.btn.removeAttribute('aria-pressed');
+      if(t.on&&t.ok)t.btn.classList.add('ok');
+      else if(t.on&&!t.ok){t.btn.classList.add('bad');ok=false}
+      else if(!t.on&&t.ok){t.btn.classList.add('miss');ok=false}
+    });
+    const right=toks.filter(t=>t.ok).map(t=>t.txt.replace(/[.,;!?]/g,'')).join(', ');
+    const given=toks.filter(t=>t.on).map(t=>t.txt.replace(/[.,;!?]/g,'')).join(', ')||'–';
+    finish(q,ok,given,right);
+  };
+  b.append(box);
+  const r=el('div','typed');r.append(chk);b.append(r);
+}
+/* Eintippen */
+function renderTY(q,b){
+  const r=el('div','typed');
+  const inp=el('input');inp.type='text';inp.id='ans';
+  inp.setAttribute('autocomplete','off');inp.setAttribute('autocapitalize','off');
+  inp.setAttribute('autocorrect','off');inp.spellcheck=false;inp.setAttribute('aria-label','Deine Antwort');
+  inp.placeholder='Deine Antwort';
+  const chk=el('button','check','Prüfen');chk.type='button';chk.disabled=true;
+  inp.oninput=()=>{chk.disabled=!inp.value.trim()};
+  const go=()=>{
+    if(G.done||!inp.value.trim())return;
+    inp.readOnly=true;chk.disabled=true;
+    const ok=q.a.some(a=>norm(a)===norm(inp.value));
+    inp.style.borderColor=ok?'#00a04a':'#c62828';inp.style.background=ok?'#dff5e6':'#fde4e4';
+    finish(q,ok,inp.value.trim(),q.a[0]);
+  };
+  chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  r.append(inp,chk);b.append(r);
+  setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},50);
+}
+
+/* ---------------- Ergebnis ---------------- */
+function result(){
+  show('s-res');
+  const n=G.list.length,pct=G.score/n;
+  $('score').textContent=G.score+' von '+n;
+  const st=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;
+  $('stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  $('msg').textContent=pct>=.9?'Wortarten-Profi! Super gemacht!':pct>=.7?'Stark! Nur noch wenige Fehler.':pct>=.5?'Gut gemacht – mit etwas Übung wird es noch besser.':'Noch nicht ganz sicher – schau dir die Fehler unten an und versuche es nochmal.';
+  S.total+=G.score;S.rounds++;
+  if(G.score===n)seriesRunning();else endSeries();
+  const rev=$('rev');rev.innerHTML='';
+  if(G.miss.length){
+    rev.append(el('h2',null,'Das solltest du dir nochmal ansehen:'));
+    G.miss.forEach(m=>{
+      const d=el('div','item');
+      d.append(el('b',null,m.q));
+      const y=el('div');y.append('Deine Antwort: ');y.append(el('span','you',m.given));d.append(y);
+      const r=el('div');r.append('Richtig: ');r.append(el('span','right',m.correct));d.append(r);
+      if(m.e)d.append(el('div',null,m.e));
+      rev.append(d);
+    });
+  }else rev.append(el('h2',null,'Keine Fehler – perfekt! 🎉'));
+}
+
+/* ---------------- Events ---------------- */
+$('start').onclick=()=>startQuiz(true);
+$('endser').onclick=endSeries;
+$('showhof').onclick=()=>{renderHof($('hof2'),null,20);show('s-hof')};
+$('hofback').onclick=()=>{buildStart();show('s-start')};
+let rsT=null;
+$('hofreset').onclick=()=>{const b=$('hofreset');if(b.dataset.arm==='1'){hofSave([]);b.dataset.arm='0';b.textContent='Rangliste zurücksetzen (Lehrkraft)';renderHof($('hof2'),null,20);return}b.dataset.arm='1';b.textContent='Wirklich alle Einträge löschen? Nochmal tippen.';clearTimeout(rsT);rsT=setTimeout(()=>{b.dataset.arm='0';b.textContent='Rangliste zurücksetzen (Lehrkraft)'},4000)};
+$('next').onclick=()=>{if(G.i<G.list.length-1){G.i++;render();window.scrollTo(0,0)}else result()};
+$('menu').onclick=()=>{buildStart();show('s-start')};
+buildStart();
+</script>
+</body>
+</html>
